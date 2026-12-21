@@ -14,6 +14,7 @@ from app.db import models as db_models
 from app.models.proxy import ProxyTypes
 from app.models.user import UserStatus
 from app.utils.crypto import get_cert_SANs
+from app.xray.xhttp import parse_xhttp_extra
 from config import DEBUG, XRAY_EXCLUDE_INBOUND_TAGS, XRAY_FALLBACKS_INBOUND_TAG
 
 
@@ -303,6 +304,9 @@ class XRayConfig(dict):
                     settings['path'] = net_settings.get('path', '')
                     host = net_settings.get('host', '')
                     settings['host'] = [host]
+                    settings['xhttp_extra'] = parse_xhttp_extra(
+                        net_settings.get('extra'), inbound['tag']
+                    )
                     settings['scMaxEachPostBytes'] = net_settings.get('scMaxEachPostBytes', 1000000)
                     settings['scMaxConcurrentPosts'] = net_settings.get('scMaxConcurrentPosts', 100)
                     settings['scMinPostsIntervalMs'] = net_settings.get('scMinPostsIntervalMs', 30)

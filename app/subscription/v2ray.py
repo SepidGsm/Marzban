@@ -113,6 +113,7 @@ class V2rayShareLink(str):
                 heartbeatPeriod=inbound.get("heartbeatPeriod", 0),
                 keepAlivePeriod=inbound.get("keepAlivePeriod", 0),
                 xmux=inbound.get("xmux", {}),
+                extra_settings=inbound.get("xhttp_extra", {}),
             )
 
         elif inbound["protocol"] == "trojan":
@@ -289,6 +290,7 @@ class V2rayShareLink(str):
               heartbeatPeriod: int = 0,
               keepAlivePeriod: int = 0,
               xmux: dict = {},
+              extra_settings: dict = {},
               ):
 
         payload = {
@@ -326,6 +328,10 @@ class V2rayShareLink(str):
                 extra["keepAlivePeriod"] = keepAlivePeriod
             if xmux:
                 extra["xmux"] = xmux
+            if extra_settings:
+                if not isinstance(extra_settings, dict):
+                    raise ValueError("XHTTP extra settings must be a JSON object")
+                extra.update(copy.deepcopy(extra_settings))
             payload["extra"] = json.dumps(extra)
 
         elif net == 'kcp':
@@ -926,6 +932,7 @@ class V2rayJsonConfig(str):
                             noGRPCHeader: bool = False,
                             heartbeatPeriod: int = 0,
                             keepAlivePeriod: int = 0,
+                            xhttp_extra: dict = {},
                             ) -> dict:
 
         if net == "ws":
@@ -960,6 +967,12 @@ class V2rayJsonConfig(str):
                                                     noGRPCHeader=noGRPCHeader,
                                                     keepAlivePeriod=keepAlivePeriod,
                                                     )
+            if xhttp_extra:
+                if not isinstance(xhttp_extra, dict):
+                    raise ValueError("XHTTP extra settings must be a JSON object")
+                extra = copy.deepcopy(network_setting.get("extra", {}))
+                extra.update(copy.deepcopy(xhttp_extra))
+                network_setting["extra"] = extra
         else:
             network_setting = {}
 
@@ -1070,6 +1083,7 @@ class V2rayJsonConfig(str):
             noGRPCHeader=inbound.get("noGRPCHeader", False),
             heartbeatPeriod=inbound.get("heartbeatPeriod", 0),
             keepAlivePeriod=inbound.get("keepAlivePeriod", 0),
+            xhttp_extra=inbound.get("xhttp_extra", {}),
         )
 
         mux_json = json.loads(self.mux_template)
