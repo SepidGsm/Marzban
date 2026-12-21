@@ -4,13 +4,13 @@ This branch adds client-side XHTTP download settings to Marzban `v0.8.4` VLESS s
 
 ## Install or update
 
-For a server that already has Marzban installed by the official installer, run this single command as root. It builds a small image on top of the image currently selected in `/opt/marzban/docker-compose.yml`, updates only the Marzban service, and saves a timestamped Compose backup.
+First install Marzban 0.8.4 with the official installer. For an existing installation, run this single command as root. It pulls the published image from GitHub Container Registry, updates only the Marzban service, and saves a timestamped Compose backup.
 
 ```bash
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/SepidGsm/Marzban/xhttp-download-settings-v0.8.4/marzban-xhttp.sh)" @ install
 ```
 
-Re-run the same command to update the backport. For a fresh server, first install Marzban with the [official installer](https://github.com/Gozargah/Marzban-scripts); then run the command above. The script supports the official installer's default app name (`marzban`) and uses `APP_NAME` when a custom name was configured.
+Re-run the same command to update the backport. For a fresh server, install Marzban `v0.8.4` with the [official installer](https://github.com/Gozargah/Marzban-scripts) (add `--version v0.8.4` to its `install` command), then run the command above. The script supports the official installer's default app name (`marzban`) and uses `APP_NAME` when a custom name was configured. It refuses to replace a running version other than 0.8.4.
 
 The installer does not enable `downloadSettings` automatically. Configure it for the desired Xray inbound as shown below.
 

@@ -109,29 +109,29 @@
 با دستور زیر مرزبان را با دیتابیس SQLite نصب کنید:
 
 ```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install
+sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --version v0.8.4
 ```
 
 با دستور زیر مرزبان را با دیتابیس MySQL نصب کنید:
 ```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mysql
+sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mysql --version v0.8.4
 ```
 
 با دستور زیر مرزبان را با دیتابیس MariaDB نصب کنید:
 
 ```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mariadb
+sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mariadb --version v0.8.4
 ```
 
 ### نصب فورک دارای XHTTP
 
-ابتدا مرزبان را با installer رسمی و دیتابیس دلخواه نصب کنید. پس از پایان نصب، برای اضافه‌کردن پشتیبانی XHTTP `downloadSettings` این دستور را اجرا کنید:
+ابتدا مرزبان نسخهٔ 0.8.4 را با installer رسمی و دیتابیس دلخواه نصب کنید. پس از پایان نصب، برای اضافه‌کردن پشتیبانی XHTTP `downloadSettings` این دستور را اجرا کنید:
 
 ```bash
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/SepidGsm/Marzban/xhttp-download-settings-v0.8.4/marzban-xhttp.sh)" @ install
 ```
 
-این دستور برای مرزبان 0.8.4 نصب‌شده هم قابل استفاده است. فایل `/opt/marzban/.env` و داده‌های `/var/lib/marzban` حفظ می‌شوند و از `docker-compose.yml` نسخهٔ پشتیبان زمان‌دار ساخته می‌شود. برای به‌روزرسانی فورک، همین دستور را دوباره اجرا کنید. برای بازگشت به ایمیج قبلی، نسخهٔ پشتیبان Compose را که اسکریپت نمایش می‌دهد برگردانید و `sudo marzban restart -n` را اجرا کنید.
+این دستور برای مرزبان 0.8.4 نصب‌شده هم قابل استفاده است. ایمیج منتشرشده را از [GitHub Container Registry](https://github.com/SepidGsm/Marzban/pkgs/container/marzban-xhttp) دریافت می‌کند، فایل `/opt/marzban/.env` و داده‌های `/var/lib/marzban` را حفظ می‌کند و از `docker-compose.yml` نسخهٔ پشتیبان زمان‌دار می‌سازد. برای به‌روزرسانی فورک، همین دستور را دوباره اجرا کنید. برای بازگشت به ایمیج قبلی، نسخهٔ پشتیبان Compose را که اسکریپت نمایش می‌دهد برگردانید و `sudo marzban restart -n` را اجرا کنید.
 
 راهنمای [تنظیم XHTTP](https://github.com/SepidGsm/Marzban/blob/xhttp-download-settings-v0.8.4/XHTTP-DOWNLOAD-BACKPORT.md) و [صفحهٔ انتشار](https://github.com/SepidGsm/Marzban/releases/tag/backport-v0.8.4-xhttp-download.1) جزئیات بیشتر و فایل نصب را دارند.
 

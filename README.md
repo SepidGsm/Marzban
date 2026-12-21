@@ -111,29 +111,29 @@ Marzban is user-friendly, feature-rich and reliable. It lets you to create diffe
 Run the following command to install Marzban with SQLite database:
 
 ```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install
+sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --version v0.8.4
 ```
 
 Run the following command to install Marzban with MySQL database:
 
 ```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mysql
+sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mysql --version v0.8.4
 ```
 
 Run the following command to install Marzban with MariaDB database:
 ```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mariadb
+sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mariadb --version v0.8.4
 ```
 
 ### Install this XHTTP-enabled fork
 
-The official installer creates the standard Marzban installation and database. After it finishes, run the following command to add this fork's XHTTP `downloadSettings` support:
+The official installer creates the standard Marzban 0.8.4 installation and database. After it finishes, run the following command to add this fork's XHTTP `downloadSettings` support:
 
 ```bash
 sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/SepidGsm/Marzban/xhttp-download-settings-v0.8.4/marzban-xhttp.sh)" @ install
 ```
 
-This also works on an existing Marzban 0.8.4 installation. It preserves `/opt/marzban/.env` and `/var/lib/marzban`, and creates a timestamped backup of `docker-compose.yml`. Re-run the same command to update the fork. To return to the prior image, restore the Compose backup shown by the installer and run `sudo marzban restart -n`.
+This also works on an existing Marzban 0.8.4 installation. It downloads the published image from [GitHub Container Registry](https://github.com/SepidGsm/Marzban/pkgs/container/marzban-xhttp), preserves `/opt/marzban/.env` and `/var/lib/marzban`, and creates a timestamped backup of `docker-compose.yml`. Re-run the same command to update the fork. To return to the prior image, restore the Compose backup shown by the installer and run `sudo marzban restart -n`.
 
 See the [XHTTP backport guide](https://github.com/SepidGsm/Marzban/blob/xhttp-download-settings-v0.8.4/XHTTP-DOWNLOAD-BACKPORT.md) and [release page](https://github.com/SepidGsm/Marzban/releases/tag/backport-v0.8.4-xhttp-download.1) for configuration details and the downloadable installer.
 

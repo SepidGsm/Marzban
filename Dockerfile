@@ -17,6 +17,9 @@ RUN python3 -m pip install --upgrade pip setuptools \
 
 FROM python:$PYTHON_VERSION-slim
 
+LABEL org.opencontainers.image.source="https://github.com/SepidGsm/Marzban"
+LABEL org.opencontainers.image.description="Marzban 0.8.4 with the XHTTP downloadSettings backport"
+
 ENV PYTHON_LIB_PATH=/usr/local/lib/python${PYTHON_VERSION%.*}/site-packages
 WORKDIR /code
 
