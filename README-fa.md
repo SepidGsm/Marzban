@@ -123,6 +123,18 @@ sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/
 sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mariadb
 ```
 
+### نصب فورک دارای XHTTP
+
+ابتدا مرزبان را با installer رسمی و دیتابیس دلخواه نصب کنید. پس از پایان نصب، برای اضافه‌کردن پشتیبانی XHTTP `downloadSettings` این دستور را اجرا کنید:
+
+```bash
+sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/SepidGsm/Marzban/xhttp-download-settings-v0.8.4/marzban-xhttp.sh)" @ install
+```
+
+این دستور برای مرزبان 0.8.4 نصب‌شده هم قابل استفاده است. فایل `/opt/marzban/.env` و داده‌های `/var/lib/marzban` حفظ می‌شوند و از `docker-compose.yml` نسخهٔ پشتیبان زمان‌دار ساخته می‌شود. برای به‌روزرسانی فورک، همین دستور را دوباره اجرا کنید. برای بازگشت به ایمیج قبلی، نسخهٔ پشتیبان Compose را که اسکریپت نمایش می‌دهد برگردانید و `sudo marzban restart -n` را اجرا کنید.
+
+راهنمای [تنظیم XHTTP](https://github.com/SepidGsm/Marzban/blob/xhttp-download-settings-v0.8.4/XHTTP-DOWNLOAD-BACKPORT.md) و [صفحهٔ انتشار](https://github.com/SepidGsm/Marzban/releases/tag/backport-v0.8.4-xhttp-download.1) جزئیات بیشتر و فایل نصب را دارند.
+
 وقتی نصب تمام شد:
 
 - شما لاگ های مرزبان رو مشاهده میکنید که می‌توانید با بستن ترمینال یا فشار دادن `Ctrl+C` از آن خارج شوید
@@ -170,7 +182,7 @@ bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release
 پروژه را clone کنید و dependency ها را نصب کنید. دقت کنید که نسخه پایتون شما Python>=3.8 باشد.
 
 ```bash
-git clone https://github.com/Gozargah/Marzban.git
+git clone https://github.com/SepidGsm/Marzban.git
 cd Marzban
 wget -qO- https://bootstrap.pypa.io/get-pip.py | python3 -
 python3 -m pip install -r requirements.txt

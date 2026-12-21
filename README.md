@@ -125,6 +125,18 @@ Run the following command to install Marzban with MariaDB database:
 sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mariadb
 ```
 
+### Install this XHTTP-enabled fork
+
+The official installer creates the standard Marzban installation and database. After it finishes, run the following command to add this fork's XHTTP `downloadSettings` support:
+
+```bash
+sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/SepidGsm/Marzban/xhttp-download-settings-v0.8.4/marzban-xhttp.sh)" @ install
+```
+
+This also works on an existing Marzban 0.8.4 installation. It preserves `/opt/marzban/.env` and `/var/lib/marzban`, and creates a timestamped backup of `docker-compose.yml`. Re-run the same command to update the fork. To return to the prior image, restore the Compose backup shown by the installer and run `sudo marzban restart -n`.
+
+See the [XHTTP backport guide](https://github.com/SepidGsm/Marzban/blob/xhttp-download-settings-v0.8.4/XHTTP-DOWNLOAD-BACKPORT.md) and [release page](https://github.com/SepidGsm/Marzban/releases/tag/backport-v0.8.4-xhttp-download.1) for configuration details and the downloadable installer.
+
 Once the installation is complete:
 
 - You will see the logs that you can stop watching them by closing the terminal or pressing `Ctrl+C`
@@ -173,7 +185,7 @@ bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release
 Clone this project and install the dependencies (you need Python >= 3.8)
 
 ```bash
-git clone https://github.com/Gozargah/Marzban.git
+git clone https://github.com/SepidGsm/Marzban.git
 cd Marzban
 wget -qO- https://bootstrap.pypa.io/get-pip.py | python3 -
 python3 -m pip install -r requirements.txt
