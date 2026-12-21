@@ -2,6 +2,18 @@
 
 This branch adds client-side XHTTP download settings to Marzban `v0.8.4` VLESS share links and V2Ray JSON subscriptions. It reads the settings from the corresponding Xray inbound and does not add a database migration or dashboard form.
 
+## Install or update
+
+For a server that already has Marzban installed by the official installer, run this single command as root. It builds a small image on top of the image currently selected in `/opt/marzban/docker-compose.yml`, updates only the Marzban service, and saves a timestamped Compose backup.
+
+```bash
+sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/SepidGsm/Marzban/xhttp-download-settings-v0.8.4/marzban-xhttp.sh)" @ install
+```
+
+Re-run the same command to update the backport. For a fresh server, first install Marzban with the [official installer](https://github.com/Gozargah/Marzban-scripts); then run the command above. The script supports the official installer's default app name (`marzban`) and uses `APP_NAME` when a custom name was configured.
+
+The installer does not enable `downloadSettings` automatically. Configure it for the desired Xray inbound as shown below.
+
 ## Configuration
 
 Place `downloadSettings` inside `streamSettings.xhttpSettings.extra` in the Xray configuration. Upload and download transport settings are independent; set the download endpoint values for your own deployment.
